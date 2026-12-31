@@ -3,12 +3,14 @@
 # Setup: git config core.hooksPath .githooks
 
 # Opt-in rules (all validated against SwiftLint 0.63.0)
+analyzer_rules:
+  - unused_import
+
 opt_in_rules:
   - force_unwrapping
   - implicitly_unwrapped_optional
   - legacy_random
   - redundant_nil_coalescing
-  - unused_import
   - vertical_whitespace_closing_braces
   - yoda_condition
   - closure_body_length
@@ -46,6 +48,14 @@ excluded:
 # Rule configurations
 force_unwrapping:
   severity: warning
+
+custom_rules:
+  retired_code_marker:
+    included: '(^|/)MacAmpApp/'
+    regex: '(?im)//[ \t]*(legacy|deprecated)[ \t]*(?:[:\-]|$)'
+    match_kinds: [comment]
+    message: 'Remove retired code instead of labelling it.'
+    severity: error
 
 cyclomatic_complexity:
   warning: 15

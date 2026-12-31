@@ -1482,7 +1482,6 @@ for desc in descriptions {
 - M3U/PLS playlist URLs must be resolved before streaming (download and parse first)
 - Diagnostic code (file I/O on decode queue) can mask timing bugs by adding latency
 
-**Reference**: See `BUILDING_RETRO_MACOS_APPS_SKILL.md` Lesson #27 for the complete pipeline architecture, debugging methodology, and implementation checklist.
 
 ### Pattern: AudioConverter Input Buffer Lifecycle
 
@@ -3015,7 +3014,6 @@ struct PlaylistTitleBarButtons: View {
 
 `PlaylistWindowActions.swift` is a separate case and stays: it holds the playlist's NEW/LOAD/SAVE and ADD/REM operations as standalone `@objc` action methods (the sprite-menu targets), not view code.
 
-See Lesson #25 in BUILDING_RETRO_MACOS_APPS_SKILL.md for the complete architecture pattern.
 See [View Layer Decomposition (MainWindow)](#pattern-view-layer-decomposition-mainwindow) in the UI Component Patterns section for the MainWindow-specific implementation.
 
 ### Anti-Pattern: Direct Backend Volume/Balance Binding

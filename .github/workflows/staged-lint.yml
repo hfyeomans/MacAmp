@@ -1,0 +1,62 @@
+name: MacAmp checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  staged-lint:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test the hook
+        run: |
+          set -euo pipefail
+          command -v swiftlint >/dev/null || brew install swiftlint
+          swiftlint version
+          scripts/test-pre-commit.sh
+      - name: Check the pull request as staged changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # Keep the tested merge tree in the index against its base parent.
+          test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
+          git reset --soft "$BASE_SHA"
+          .githooks/pre-commit
+
+  duration-tests:
+    name: Playlist duration tests on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test the portable formatter with Swift Testing
+        run: |
+          set -euo pipefail
+          swift --version
+          # Build the shared formatter and its actual tests without linking AppKit.
+          package=$(mktemp -d)
+          trap 'rm -rf "$package"' EXIT
+          mkdir -p "$package/Sources/MacAmp" "$package/Tests/MacAmpTests"
+          cp MacAmpApp/Utilities/TimeFormatting.swift "$package/Sources/MacAmp/"
+          cp Tests/MacAmpTests/TimeFormattingTests.swift "$package/Tests/MacAmpTests/"
+          cat > "$package/Package.swift" <<'SWIFT'
+          // swift-tools-version: 6.0
+          import PackageDescription
+          let package = Package(
+              name: "MacAmp",
+              targets: [
+                  .target(name: "MacAmp"),
+                  .testTarget(name: "MacAmpTests", dependencies: ["MacAmp"])
+              ]
+          )
+          SWIFT
+          swift test --package-path "$package"

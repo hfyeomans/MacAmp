@@ -6,11 +6,18 @@
 
 FAILED=0
 
-# Get staged files (excluding deleted)
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+# Treat renames as delete/add pairs so the destination is checked.
+STAGED_FILES=$(git diff --cached --no-renames --name-only --diff-filter=ACM) || exit 1
 
 if [ -z "$STAGED_FILES" ]; then
     exit 0
+fi
+
+GENERATED=$(git ls-files -- '*.xcodeproj' '*.xcodeproj/*' '*.pbxproj') || exit 1
+if [ -n "$GENERATED" ]; then
+    echo "ERROR: Generated Xcode project files must stay untracked. Edit project.yml and regenerate."
+    printf '%s\n' "$GENERATED"
+    FAILED=1
 fi
 
 STAGED_SWIFT_FILES=$(echo "$STAGED_FILES" | grep '\.swift$' || true)
@@ -69,7 +76,6 @@ fi
 if [ $SECRETS_FOUND -ne 0 ]; then
     echo ""
     echo "Commit BLOCKED: secrets detected. Remove sensitive data before committing."
-    echo "If this is a false positive, use: git commit --no-verify"
     FAILED=1
 else
     echo "No secrets detected."
@@ -116,7 +122,7 @@ if [ -n "$STAGED_SWIFT_FILES" ]; then
 fi
 
 # --- Stage 3: SwiftLint ---
-if [ -n "$STAGED_SWIFT_FILES" ]; then
+if ! git diff --quiet --cached --no-renames --diff-filter=ACM -- '*.swift'; then
     echo ""
     echo "Running SwiftLint on staged files..."
 
@@ -124,7 +130,22 @@ if [ -n "$STAGED_SWIFT_FILES" ]; then
         echo "ERROR: SwiftLint is REQUIRED. Install: brew install swiftlint"
         FAILED=1
     else
-        echo "$STAGED_SWIFT_FILES" | xargs swiftlint lint --quiet --strict --no-cache
+        # The working tree can differ from the index on partially staged files.
+        (
+            set -euo pipefail
+            snapshot=$(mktemp -d)
+            trap 'rm -rf "$snapshot"' EXIT
+            git show :.swiftlint.yml > "$snapshot/.swiftlint.yml"
+            git diff --cached --no-renames --name-only -z --diff-filter=ACM -- '*.swift' > "$snapshot/paths"
+            paths=()
+            while IFS= read -r -d '' file; do
+                mkdir -p "$(dirname "$snapshot/$file")"
+                git show ":$file" > "$snapshot/$file"
+                paths+=("./$file")
+            done < "$snapshot/paths"
+            cd "$snapshot"
+            swiftlint lint --quiet --strict --no-cache --config .swiftlint.yml "${paths[@]}"
+        )
         RESULT=$?
 
         if [ $RESULT -ne 0 ]; then
@@ -165,7 +186,7 @@ fi
 
 echo ""
 if [ $FAILED -ne 0 ]; then
-    echo "Pre-commit checks FAILED. Fix issues above or use --no-verify to bypass."
+    echo "Pre-commit checks FAILED. Fix the issues above."
 else
     echo "All pre-commit checks passed."
 fi
