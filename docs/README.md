@@ -3,7 +3,6 @@
 **Version:** 3.14.0
 **Date:** 2026-09-28
 **Purpose:** Master index and navigation guide for all MacAmp documentation
-**Total Documentation:** 8,899 active lines across 12 current docs + 27 archived docs
 
 ---
 
@@ -285,7 +284,6 @@ The suite has 137 tests in 21 suites. Suite tags, `xcodebuildmcp` usage and per-
 | **PlaybackCoordinator callback split** | MACAMP_ARCHITECTURE_GUIDE.md, IMPLEMENTATION_PATTERNS.md | [The Orchestrator Pattern](MACAMP_ARCHITECTURE_GUIDE.md#the-orchestrator-pattern), [Callback Synchronization](IMPLEMENTATION_PATTERNS.md#pattern-callback-synchronization-for-cross-component-communication) |
 | **PlaylistController** | MACAMP_ARCHITECTURE_GUIDE.md, IMPLEMENTATION_PATTERNS.md | [PlaylistController](MACAMP_ARCHITECTURE_GUIDE.md#playlistcontroller-macampappaudioplaylistcontrollerswift), [Computed Forwarding](IMPLEMENTATION_PATTERNS.md#pattern-computed-forwarding-for-api-compatibility) |
 | **Semantic sprites** | SPRITE_SYSTEM_COMPLETE.md | [Semantic Sprite Enum](SPRITE_SYSTEM_COMPLETE.md#semantic-sprite-enum) |
-| **Sine wave diagnostic** | BUILDING_RETRO_MACOS_APPS_SKILL.md (skill file, not in docs/) | Lesson #27 |
 | **Signing workflow** | RELEASE_BUILD_GUIDE.md | [Code Signing Troubleshooting](RELEASE_BUILD_GUIDE.md#code-signing-troubleshooting) |
 | **Skin compatibility** | WINAMP_SKIN_VARIATIONS.md | Full document |
 | **Skin file structure** | SPRITE_SYSTEM_COMPLETE.md | [Skin File Structure](SPRITE_SYSTEM_COMPLETE.md#skin-file-structure) |
@@ -388,10 +386,6 @@ The suite has 137 tests in 21 suites. Suite tags, `xcodebuildmcp` usage and per-
 | **XcodeGen resource configuration** | MILKDROP_WINDOW.md | [Key Implementation Files](MILKDROP_WINDOW.md#92-key-implementation-files) |
 | **macOS 26 WebContent noise** | MILKDROP_WINDOW.md | [WKWebView Console Errors (Non-Fatal)](MILKDROP_WINDOW.md#111-wkwebview-console-errors-non-fatal) |
 | **VBR duration alignment** | IMPLEMENTATION_PATTERNS.md | [Engine File Duration as Authoritative Source](IMPLEMENTATION_PATTERNS.md#pattern-engine-file-duration-as-authoritative-source-vbr) |
-| **`os_workgroup` / audio workgroup** | BUILDING_RETRO_MACOS_APPS_SKILL.md | Lesson #33 (os_workgroup) |
-| **`Now Playing` / MPNowPlayingInfoCenter** | BUILDING_RETRO_MACOS_APPS_SKILL.md | Lesson #32 (Now Playing) |
-| **`Remote commands` / MPRemoteCommandCenter** | BUILDING_RETRO_MACOS_APPS_SKILL.md | Lesson #32 (Now Playing) |
-| **Stream elapsed time** | BUILDING_RETRO_MACOS_APPS_SKILL.md | Lesson #34 (Anchor-Based Timer) |
 | **Playlist list operations (NEW/LOAD/SAVE)** | PLAYLIST_WINDOW.md | [List Operations](PLAYLIST_WINDOW.md#list-operations-new-list--load-list--save-list) |
 | **M3UWriter** | PLAYLIST_WINDOW.md | [List Operations](PLAYLIST_WINDOW.md#list-operations-new-list--load-list--save-list) |
 | **QueueConfined protocol** | `MacAmpApp/Audio/Streaming/QueueConfined.swift` | (code file; no dedicated doc section yet) |
@@ -411,7 +405,6 @@ The suite has 137 tests in 21 suites. Suite tags, `xcodebuildmcp` usage and per-
 | "Why are there two audio players?" | There is now ONE unified engine path. Both local files and streams route through AVAudioEngine. Video audio plays through AVPlayer, with EQ/preamp/balance and the visualizer applied by an `MTAudioProcessingTap` (`MacAmpApp/Audio/VideoDSP/`). See [Unified Audio Pipeline Architecture](MACAMP_ARCHITECTURE_GUIDE.md#unified-audio-pipeline-architecture) |
 | "Does the EQ/visualizer work for video?" | Yes, via the video `MTAudioProcessingTap` (`MacAmpApp/Audio/VideoDSP/`). See VIDEO_WINDOW.md and MACAMP_ARCHITECTURE_GUIDE.md |
 | "How does internet radio streaming work now?" | [Stream Decode Pipeline Components](MACAMP_ARCHITECTURE_GUIDE.md#stream-decode-pipeline-components) (custom decode pipeline: ICYFramer → AudioFileStreamParser → AudioConverterDecoder → AVAudioSourceNode) |
-| "How to debug audio corruption?" | BUILDING_RETRO_MACOS_APPS_SKILL.md Lesson #27 (sine wave diagnostic test) |
 | "How does skin loading work?" | SPRITE_SYSTEM_COMPLETE.md + WINAMP_SKIN_VARIATIONS.md |
 | "What's Debug vs Release difference?" | [Debug vs Release Configuration](RELEASE_BUILD_GUIDE.md#debug-vs-release-configuration) |
 | "How do I fix code signing errors?" | [Troubleshooting](RELEASE_BUILD_GUIDE.md#troubleshooting) + [Code Signing Troubleshooting](RELEASE_BUILD_GUIDE.md#code-signing-troubleshooting) |
@@ -476,7 +469,6 @@ The suite has 137 tests in 21 suites. Suite tags, `xcodebuildmcp` usage and per-
 - `docs/xcode-26-reference/` — Apple Xcode 26 reference notes
 - `docs/screenshots/` — images used by the top-level README
 - `docs/diagrams/` — simplified flow diagrams (`.excalidraw` source + PNG): app layers, audio pipeline, internet radio, output device change, AudioPlayer decomposition, visualizer, Milkdrop, window system, docking/recovery/minimize, skin loading, window focus
-- `BUILDING_RETRO_MACOS_APPS_SKILL.md` (repo root) — lessons referenced above (e.g. #27 sine-wave diagnostic, #32 Now Playing)
 - `docs/archive/` — **local only** (gitignored): 27 superseded or historical docs (~9,300 lines). Useful for why past designs were rejected; `semantic-sprites/skin-download-guide.md` lists test-skin sources.
 
 | Archived | Superseded By |

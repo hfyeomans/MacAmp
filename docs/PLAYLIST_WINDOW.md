@@ -309,7 +309,7 @@ The resize gesture brackets the drag with `WindowSnapManager.shared.beginProgram
 
 ## Testing Guidelines
 
-Build and test with Thread Sanitizer (see the project `CLAUDE.md`).
+Build and test with Thread Sanitizer (see the [test plan](README.md#test-plan-quick-reference)).
 
 ### Size Testing Matrix
 

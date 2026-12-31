@@ -4,9 +4,11 @@ import Foundation
 enum TimeFormatting {
     /// Format a duration in seconds as "M:SS" (e.g., 125.0 -> "2:05").
     static func formatDuration(_ seconds: Double) -> String {
-        let totalSeconds = max(0, Int(seconds))
+        guard seconds >= 0, let totalSeconds = Int(exactly: seconds.rounded(.towardZero)) else {
+            return "0:00"
+        }
         let minutes = totalSeconds / 60
         let secs = totalSeconds % 60
-        return String(format: "%d:%02d", minutes, secs)
+        return "\(minutes):" + String(format: "%02d", secs)
     }
 }

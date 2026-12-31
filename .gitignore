@@ -2,6 +2,9 @@
 .*
 .gitignore
 !.githooks/
+!.github/
+!.github/workflows/
+!.github/workflows/staged-lint.yml
 !.swiftlint.yml
 
 ######## macOS ########
